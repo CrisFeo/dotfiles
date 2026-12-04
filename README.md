@@ -2,10 +2,21 @@
 
 ## first time setup
 
-- install `stow` from your package manager
-- set up `profile` using the instructions below to ensure other apps
-  have a place for their `~/.profile.d/` modules and`~/.bin/`
-  executables
+1. install `stow` from your package manager
+
+2. set up `profile` using the instructions below
+
+this ensures that other apps you set up have a place for their
+`~/.profile.d/` modules and`~/.bin/` executables
+
+3. source `~/.profile` from your shell-specific profile script
+
+this repo does not overwrite shell-specific profiles such as `.zshrc`
+or `.bashrc` as they often require sensitive device-specific
+configuration
+
+to handle this you should add `. "$HOME/.profile"` to that file to
+pull in all profile customizations from stowed applications.
 
 ## managing applications
 
