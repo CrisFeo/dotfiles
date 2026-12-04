@@ -1,0 +1,43 @@
+[window]
+decorations = "None"
+startup_mode = "Maximized"
+dynamic_padding = true
+option_as_alt = "Both"
+
+[scrolling]
+history = 100000
+
+[font]
+normal = { family = "Source Code Pro", style = "Regular" }
+bold = { family = "Source Code Pro", style = "Bold" }
+italic = { family = "Source Code Pro", style = "Italic" }
+bold_italic = { family = "Source Code Pro", style = "Bold Italic" }
+size = 16
+
+[colors.primary]
+background = "#000000"
+foreground = "#a2a2a2"
+
+[colors.cursor]
+cursor = "#494543"
+text   = "#000000"
+
+[colors.normal]
+black   = "#000000"
+white   = "#a2a2a2"
+red     = '#ff301b'
+green   = '#a0e521'
+yellow  = '#ffc620'
+blue    = '#1ba6fa'
+magenta = '#8763b8'
+cyan    = '#21deef'
+
+[colors.bright]
+black   = '#4c4c4c'
+white   = "#ffffff"
+red     = '#ff4352'
+green   = '#b8e466'
+yellow  = '#ffd750'
+blue    = '#1ba6fa'
+magenta = '#a578ea'
+cyan    = '#73fbf1'

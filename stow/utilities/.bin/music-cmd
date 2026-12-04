@@ -1,8 +1,0 @@
-#!/bin/bash
-set -e
-
-if [ $# -eq 0 ]; then
-  rlwrap -S '» ' -p 'green' nc -U '/tmp/mpvsocket'
-else
-  echo "$@" | nc -U '/tmp/mpvsocket'
-fi

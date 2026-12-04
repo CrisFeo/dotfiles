@@ -1,0 +1,68 @@
+source "%val{config}/directory.kak"
+source "%val{config}/buffers.kak"
+source "%val{config}/colorscheme.kak"
+
+try %{
+  eval %sh{kak-lsp}
+  lsp-enable
+}
+
+set global startup_info_version 99999999999999
+set global modelinefmt '%val{bufname} %val{cursor_line}:%val{cursor_char_column} {{context_info}}'
+set global grepcmd 'rg --sort path --hidden --iglob "!.git/" --vimgrep'
+set global tabstop 2
+set global aligntab false
+set global indentwidth 2
+set global ui_options terminal_assistant=none
+
+map global insert <tab> '<a-;><a-gt>'
+map global insert <s-tab> '<a-;><a-lt>'
+
+addhl -override global/ws show-whitespaces -tabpad ' ' -spc ' ' -lf ' ' -indent ' '
+
+# disable hooks that trim trailing whitespace on return to normal mode, instead
+# opting to trim trailing whitespace on buffer write
+set global disabled_hooks .*-trim-indent
+rmhooks global trim-trailing
+hook -group trim-trailing global BufWritePre .* %{
+  try %{ execute-keys -draft '%s\h+$<ret>d' }
+}
+
+def -override -hidden find -params 1 %{ edit %arg{1} }
+compl find shell-script-candidates 'rg --sort path --hidden --iglob "!.git/" --files-with-matches .'
+
+def -override -hidden copy-clipboard %{
+  nop %sh{
+    printf %s "$kak_selection" | pbcopy
+    #encoded="$(printf %s "$kak_main_reg_dquote" | base64 | tr -d '\n')"
+    #printf "\e]52;;%s\e\\" "$encoded" > /dev/tty
+  }
+}
+
+def -override toggle-wrap %{
+  try %{
+    addhl window/wrap wrap -word -indent
+  } catch %{
+    rmhl window/wrap
+  }
+}
+
+def -override files %{
+  edit -scratch *files*
+  set-option window filetype 'files'
+  map window normal <ret> 'xHy:e <c-r>"<ret>'
+  execute-keys '%d!rg --sortr modified --hidden --iglob "!.git/" --files-with-matches . .<ret>gk'
+}
+
+def -override gdc %{ git diff --cached }
+
+map -docstring 'yank to clipboard'       global user y ':copy-clipboard<ret>'
+map -docstring 'switch to dir explorer'  global user d ':directory<ret>'
+map -docstring 'switch to buffer list'   global user B ':buffers<ret>'
+map -docstring 'switch to buffer'        global user b ':buffer '
+map -docstring 'find a file'             global user f ':find '
+map -docstring 'list all files'          global user F ':files<ret>'
+map -docstring 'grep for a pattern'      global user g ':grep %{}<left>'
+map -docstring 'enter lsp mode'          global user l ':enter-user-mode lsp<ret>'
+map -docstring 'copy vimgrep position'   global user p '!printf "$kak_bufname:$kak_cursor_line:$kak_cursor_column"|pbcopy<ret>'
+map -docstring 'eval selection in shell' global user / '<a-!>sh -c "$(echo $kak_selection)" 2>&1<ret>'

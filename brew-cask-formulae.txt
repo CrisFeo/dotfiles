@@ -1,4 +1,0 @@
-cerebro
-hammerspoon
-iterm2-nightly
-karabiner-elements
