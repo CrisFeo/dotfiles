@@ -1,0 +1,15 @@
+[MD013]
+line-length = 70
+code-blocks = false
+reflow = true
+
+# use these options for a copy-pastable representation
+#line-length = 0
+#reflow-mode = "normalize"
+
+[MD055]
+style = "leading-and-trailing"
+
+[MD060]
+enabled = true
+style = "aligned"

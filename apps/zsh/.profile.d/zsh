@@ -1,0 +1,6 @@
+autoload edit-command-line; zle -N edit-command-line
+bindkey -M vicmd v edit-command-line
+bindkey -M vicmd '^R' history-incremental-search-backward
+bindkey -M viins '^R' history-incremental-search-backward
+
+export PS1="%{$(tput bold)%}%~"$'\n'">%{$(tput sgr0)%} "

@@ -1,0 +1,4 @@
+#!/bin/sh
+set -euf
+
+rumdl fmt --silent -

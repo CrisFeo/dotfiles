@@ -1,0 +1,4 @@
+#!/bin/sh
+set -euf
+
+kak -E "try %{ source .env.kak }" "$@"
